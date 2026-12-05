@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quiz_apphuss/Global/quiz_data.dart';
 
-import '../Screens/quiz_screen.dart';
+import '../screens/quiz_screen.dart';
 
 class CategoryContainer extends StatelessWidget {
   final int index;
