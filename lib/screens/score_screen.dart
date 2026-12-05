@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../Screens/opening_screen.dart';
+import '../screens/opening_screen.dart';
 
 class ScoreScreen extends StatelessWidget {
   const ScoreScreen({super.key});
