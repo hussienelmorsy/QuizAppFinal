@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:quiz_apphuss/Global/quiz_data.dart';
-import 'package:quiz_apphuss/screens/warning_screen.dart';
-import '../Screens/score_screen.dart';
+import '../screens/score_screen.dart';
 
 class QuizScreen extends StatefulWidget {
   final Map categoryMap;
