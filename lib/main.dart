@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'screens/opening_screen.dart';
-import 'Screens/category_screen.dart';
-import 'Screens/loginScreen.dart';
-import 'Screens/quiz_screen.dart';
+import 'screens/category_screen.dart';
+import 'screens/loginScreen.dart';
+import 'screens/quiz_screen.dart';
 void main() {
   runApp(const MyApp());
 }
