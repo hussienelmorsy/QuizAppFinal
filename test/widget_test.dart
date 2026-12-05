@@ -1,30 +1,26 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:quiz_apphuss/main.dart';
+import 'package:quiz_apphuss/Global/quiz_data.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('quiz data', () {
+    test('has categories with names and questions', () {
+      expect(dataModel, isNotEmpty);
+      for (final category in dataModel) {
+        expect(category['categoryName'], isNotEmpty);
+        expect(category['data'], isNotEmpty);
+      }
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('every question has answers and exactly one scoring answer', () {
+      for (final category in dataModel) {
+        for (final question in category['data']) {
+          final answers = question['answers'] as List;
+          expect(answers, isNotEmpty, reason: question['question']);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+          final scoring = answers.where((a) => a['score'] == 1).length;
+          expect(scoring, 1, reason: question['question']);
+        }
+      }
+    });
   });
 }
